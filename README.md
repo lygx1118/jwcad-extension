@@ -1,6 +1,75 @@
 # JwwExchange
 
-将 Jw_cad（JWW）图纸转换为 DXF / DWG 的 Python 程序，并提供图框处理、分图、合并、PDF 打印等相关功能。
+A Windows desktop tool that converts Jw_cad (JWW) drawings to AutoCAD DXF/DWG, with title-block fitting, sheet splitting, merging, and PDF printing.
+
+JwwExchange is a Python GUI for batch conversion: JWW files are read locally, written as DXF, then (optionally) converted to DWG with [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter). You can map colors, lineweights, text, and dimensions; match CAD title-block frames and fill attributes; split multi-sheet drawings; merge sheets; print PDFs; and save parameter schemes. Simplified Chinese JWW text is decoded through the bundled ezjww fork (GB18030/GBK). The interface supports drag-and-drop of files and folders.
+
+## Screenshots
+
+**Files and output.** Add JWW files or folders, choose the result directory, and point to ODA File Converter for DWG output. Parameter schemes can be saved and reloaded.
+
+![Files and output tab](docs/screenshots/files-and-output.png)
+
+**Processing modes.** Convert JWW → DXF → DWG, split sheets, merge DWGs, or print PDF. Split / merge / print can run through the program path (ODA / DXF) or a running CAD session.
+
+![Processing modes tab](docs/screenshots/processing-modes.png)
+
+**Title-block settings.** Enable frame fitting, set temporary JWW frame-line filters, and list CAD title-block drawings (A0–A3 and similar) with measured width and height.
+
+![Title-block / 套图框 settings](docs/screenshots/titleblock-settings.png)
+
+**Color and lineweight mapping.** Map JWW line colors (including auxiliary lines) to AutoCAD colors and polyline / auxiliary lineweights.
+
+![JWW-to-CAD color and lineweight mapping](docs/screenshots/color-mapping.png)
+
+## Features
+
+- Batch JWW → DXF → DWG via ODA File Converter
+- Color, lineweight, text, and dimension mapping
+- Title-block matching and attribute fill
+- Split multi-sheet DWG and merge sheets
+- PDF printing
+- Saved parameter schemes
+- Simplified Chinese JWW text via the local ezjww fork (GB18030/GBK)
+- Windows GUI with drag-and-drop
+
+## Requirements
+
+- Windows
+- Python 3.9 or later (must match the local ezjww wheel; this repo ships `cp39-abi3-win_amd64`)
+- [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter) for DWG output — **not** bundled in this repository
+
+## Install
+
+From the project root:
+
+```bat
+pip install -r requirements.txt
+```
+
+`requirements.txt` pins `ezjww` to the local fork wheel under `_vendor/ezjww/dist/`. That fork decodes ANSI text on mainland drawings as GB18030 / GBK; see `_vendor/ezjww/FORK.md`.
+
+Drag-and-drop in the UI uses `_vendor/tkinterdnd2`.
+
+## Run
+
+Either:
+
+```bat
+run.bat
+```
+
+or:
+
+```bat
+python main.py
+```
+
+---
+
+# 中文说明
+
+将 Jw_cad（JWW）图纸转换为 DXF / DWG 的 Python 程序，并提供图框处理、分图、合并、PDF 打印等相关功能。英文介绍与界面截图见上文。
 
 ## 运行环境
 
@@ -40,6 +109,7 @@ python main.py
 - `jww_to_dwg/`：转换与界面核心代码
 - `tools/`：维护用脚本
 - `tests/`：单元测试
+- `docs/screenshots/`：README 界面截图
 - `rules_template.json`：图层 / 文字替换等规则模板
 - `_vendor/ezjww/`：ezjww 简体中文 fork 的说明、源码与预编译 wheel
 - `_vendor/tkinterdnd2/`：Tk 拖放支持库
