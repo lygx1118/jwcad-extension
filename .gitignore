@@ -32,6 +32,8 @@ _setup_oda/
 # Test / debug plots
 *.png
 *.PNG
+# Public README screenshots
+!docs/screenshots/*.png
 
 # Editor and temp dirs
 .cursor/
