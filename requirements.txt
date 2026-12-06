@@ -1,0 +1,8 @@
+# Local ezjww fork (GB18030/GBK ANSI text). Rebuild with maturin; see _vendor/ezjww/FORK.md.
+./_vendor/ezjww/dist/ezjww-0.3.1-cp39-abi3-win_amd64.whl
+ezdxf>=1.4.0
+Pillow>=9.0.0
+matplotlib>=3.8.0
+pymupdf>=1.24.0
+pypdf>=4.0.0
+pywin32>=306; sys_platform == "win32"

@@ -1,1 +1,51 @@
-# jwcad-extension
+# JwwExchange
+
+将 Jw_cad（JWW）图纸转换为 DXF / DWG 的 Python 程序，并提供图框处理、分图、合并、PDF 打印等相关功能。
+
+## 运行环境
+
+- Windows
+- Python 3.9 或更高版本（需与本地 ezjww wheel 兼容；本仓库提供的 wheel 标签为 `cp39-abi3-win_amd64`）
+- 若需输出 DWG，请自行安装 [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter)。本仓库**不包含**该安装包或任何 ODA 安装文件。
+
+## 安装依赖
+
+在项目根目录执行：
+
+```bat
+pip install -r requirements.txt
+```
+
+`requirements.txt` 中的 `ezjww` 指向本地 fork 的 wheel（`_vendor/ezjww/dist/`）。该 fork 按 GB18030 / GBK 解码大陆图纸中的 ANSI 文本，说明见 `_vendor/ezjww/FORK.md`。
+
+界面拖放使用 `_vendor/tkinterdnd2`。
+
+## 启动
+
+任选其一：
+
+```bat
+run.bat
+```
+
+或：
+
+```bat
+python main.py
+```
+
+## 目录说明
+
+- `main.py`：程序入口
+- `jww_to_dwg/`：转换与界面核心代码
+- `tools/`：维护用脚本
+- `tests/`：单元测试
+- `rules_template.json`：图层 / 文字替换等规则模板
+- `_vendor/ezjww/`：ezjww 简体中文 fork 的说明、源码与预编译 wheel
+- `_vendor/tkinterdnd2/`：Tk 拖放支持库
+
+重新从源码构建 ezjww 时，请参阅 `_vendor/ezjww/FORK.md`（需要 Rust 工具链与 maturin）。
+
+## 许可
+
+应用程序源码随本仓库提供。`_vendor/ezjww` 遵循其目录内的 LICENSE（MIT）。ODA File Converter 为第三方专有软件，须由用户自行获取与安装。

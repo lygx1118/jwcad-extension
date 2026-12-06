@@ -1,0 +1,26 @@
+[project]
+name = "ezjww"
+version = "0.3.1"
+description = "Fork of ezjww: JWW/JWC parser with Simplified Chinese GB18030 ANSI text (not Japanese CP932)"
+readme = "README.md"
+authors = [
+    { name = "neka-nat", email = "nekanat.stock@gmail.com" }
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+
+[project.scripts]
+ezjww = "ezjww:main"
+
+[tool.maturin]
+module-name = "ezjww._core"
+python-packages = ["ezjww"]
+python-source = "src"
+exclude = [".internal/**"]
+
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"

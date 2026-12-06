@@ -1,0 +1,41 @@
+{
+  "layer_map": {
+    "0-3": "结构",
+    "1-0": "标注"
+  },
+  "color_map": {
+    "7": "1"
+  },
+  "layer_color": {
+    "结构": 1
+  },
+  "text_replace": [
+    {
+      "find": "旧文字",
+      "replace": "新文字",
+      "mode": "contains"
+    }
+  ],
+  "text_remove": [
+    {
+      "pattern": "删除这段",
+      "mode": "contains"
+    }
+  ],
+  "entity_filter": {
+    "remove_types": [],
+    "remove_layers": []
+  },
+  "add_entities": [
+    {
+      "type": "LINE",
+      "layer": "0",
+      "color": 1,
+      "line_type": "CONTINUOUS",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 100.0,
+      "y2": 0.0
+    }
+  ]
+}

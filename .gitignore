@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Local app config (may contain machine-specific paths)
+app_config.json
+app_schemes.json
+
+# Backups
+Bak*/
+*.BAK
+*.BK?
+*.bak
+
+# ODA installer / local setup (proprietary; do not commit)
+_setup_oda/
+
+# Drawing samples and CAD outputs
+*.dwg
+*.DWG
+*.dxf
+*.DXF
+*.jww
+*.JWW
+*.jwc
+*.JWC
+*.jw$
+*.JW$
+
+# Test / debug plots
+*.png
+*.PNG
+
+# Editor and temp dirs
+.cursor/
+_tmp_*/
+_tmp_catalog_std/
+
+# Root-level debug leftovers
+/_*.py
+/_*.txt
+/_*.png
+
+# Accidental capture of odd folder names
+%SystemDrive%/
